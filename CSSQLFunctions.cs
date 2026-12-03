@@ -9,26 +9,7 @@ public class SQLCLR
 {
     // StrConvをT-SQLで使う（決定性・NULL安全性・LCID 1041=日本語 を明示）
     [SqlFunction(IsDeterministic = true, IsPrecise = true, DataAccess = DataAccessKind.None)]
-    public static SqlString SQLStrConv(SqlString strArg, SqlInt32 argType)
-    {
-        if (strArg.IsNull || argType.IsNull)
-            return SqlString.Null;
-
-        try
-        {
-            VbStrConv enumStrConv = (VbStrConv)argType.Value;
-            // 0x0411 (1041) = Japanese
-            string converted = Strings.StrConv(strArg.Value, enumStrConv, 0x0411);
-            return new SqlString(converted);
-        }
-        catch (Exception)
-        {
-            return strArg;
-        }
-    }
-    // 文字列で変換タイプを指定するため）
-    [SqlFunction(IsDeterministic = true, IsPrecise = true, DataAccess = DataAccessKind.None)]
-    public static SqlString SQLStrConvByName(SqlString strArg, SqlString typeName)
+    public static SqlString SQLStrConv(SqlString strArg, SqlString typeName)
     {
         if (strArg.IsNull || typeName.IsNull)
             return SqlString.Null;
@@ -42,6 +23,25 @@ public class SQLCLR
                 return new SqlString(converted);
             }
             return strArg;
+        }
+        catch (Exception)
+        {
+            return strArg;
+        }
+    }
+    //変換モードを数値で指定する
+    [SqlFunction(IsDeterministic = true, IsPrecise = true, DataAccess = DataAccessKind.None)]
+    public static SqlString SQLStrConvByNumber(SqlString strArg, SqlInt32 argType)
+    {
+        if (strArg.IsNull || argType.IsNull)
+            return SqlString.Null;
+
+        try
+        {
+            VbStrConv enumStrConv = (VbStrConv)argType.Value;
+            // 0x0411 (1041) = Japanese
+            string converted = Strings.StrConv(strArg.Value, enumStrConv, 0x0411);
+            return new SqlString(converted);
         }
         catch (Exception)
         {
