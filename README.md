@@ -73,12 +73,12 @@ USE work; -- 登録したいデータベース名に変更
 ```
 
 
-2. **DLL の物理絶対パス**（17行目付近の `'Physical absolute path to dll'`）
+1. **DLL の物理絶対パス**
 
 
 ```sql
 CREATE ASSEMBLY CSSQLFunctions
-FROM '' -- 配置した DLL の実際のフルパスを指定
+FROM 'C:\SQLCLR\CSSQLFunctions.dll' -- 配置した DLL の実際のフルパスを指定
 
 WITH PERMISSION_SET = SAFE;
 ```
