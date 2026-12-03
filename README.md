@@ -40,6 +40,7 @@ dotnet build -c Release
 ```
 
 ビルドが成功すると、`bin\Release\net48\CSSQLFunctions.dll` が生成されます。生成された DLL を SQL Server インスタンスからアクセス可能な任意のフォルダ（例：`C:\SQLCLR\CSSQLFunctions.dll` 等）へ配置してください。
+
 ---
 
 ### 2. SQL Server 側の事前設定（初回のみ）
