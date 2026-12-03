@@ -1,4 +1,0 @@
-c:\users\ryo_nagahama.hgkuukan\documents\visual studio 2012\Projects\CSSQLFunctions\CSSQLFunctions\bin\Debug\CSSQLFunctions.dll
-c:\users\ryo_nagahama.hgkuukan\documents\visual studio 2012\Projects\CSSQLFunctions\CSSQLFunctions\bin\Debug\CSSQLFunctions.pdb
-c:\users\ryo_nagahama.hgkuukan\documents\visual studio 2012\Projects\CSSQLFunctions\CSSQLFunctions\obj\Debug\CSSQLFunctions.dll
-c:\users\ryo_nagahama.hgkuukan\documents\visual studio 2012\Projects\CSSQLFunctions\CSSQLFunctions\obj\Debug\CSSQLFunctions.pdb
