@@ -15,7 +15,7 @@ GO
 
 -- 3. 新しいDLLを登録
 CREATE ASSEMBLY CSSQLFunctions
-FROM 'D:\KRR\lib\CSSQLFunctions.dll'
+FROM 'Phisical absolute path to dll'
 WITH PERMISSION_SET = SAFE;
 GO
 
